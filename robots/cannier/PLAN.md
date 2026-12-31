@@ -7,7 +7,7 @@ steps, so that an agent can pick the work up every day without me.
 - **Upstream epic:** [CNV-54574 – use AI to detect flakiness in tests pre-merge](https://redhat.atlassian.net/browse/CNV-54574)
 - **Method:** [Parry et al. 2023, "Empirically evaluating flaky test detection techniques combining test case rerunning and machine learning models"](https://www.gregorykapfhammer.com/research/papers/parry2023)
 - **Reference implementation:** [flake-it/pytest-cannier](https://github.com/flake-it/pytest-cannier)
-- **Branch:** `finalize-cannier-implementation` on [dhiller/project-infra](https://github.com/dhiller/project-infra) (fork of [kubevirt/project-infra](https://github.com/kubevirt/project-infra))
+- **Branch:** `finalize-cannier-implementation` on [dhiller-github-bot/project-infra](https://github.com/dhiller-github-bot/project-infra) (fork of [kubevirt/project-infra](https://github.com/kubevirt/project-infra); the branch lived on dhiller/project-infra before the bot-account migration, [dhiller/kubevirt-ai-context-files#3](https://github.com/dhiller/kubevirt-ai-context-files/issues/3))
 - **Predecessor:** branch `cannier-feature-set-extractor` (closed [PR #3930](https://github.com/kubevirt/project-infra/pull/3930)), kept as reference only
 
 ## Final goal
@@ -271,12 +271,17 @@ feedback comment.
 
 ## Working agreement for the daily agent
 
-- Work on `finalize-cannier-implementation` in the worktree; push only to the
-  `fork` remote (`git@github.com:dhiller/project-infra.git`), never to
-  `origin`/`upstream`, never to main
+- Work happens under the `dhiller-github-bot` identity
+  ([dhiller/kubevirt-ai-context-files#3](https://github.com/dhiller/kubevirt-ai-context-files/issues/3)):
+  create the worktree from
+  `~/Projects/github.com/dhiller-github-bot/project-infra` (repo-local git
+  identity and `fork` remote are already wired there); push only to the
+  `fork` remote (`github-dhiller-github-bot:dhiller-github-bot/project-infra.git`),
+  never to `origin`/`upstream`, never to main
 - Never: open or update PRs in the kubevirt org, write to Jira, publish
-  images, commit to the TODO.md tracked by kubevirt-ai-context-files (stage
-  with `git add -f`, Daniel commits)
+  images, commit to the TODO.md tracked by kubevirt-ai-context-files without
+  following its sync rules (see the todo skill: the agent commits and pushes
+  the `chore(TODO)` sync itself)
 - Commits: conventional type with narrow scope (`cannier`, `ginkgo`, `git`),
   `git commit --signoff` (DCO), exactly one
   `Assisted-by: OpenCode <model> <noreply@z.ai>` trailer, no GitHub
